@@ -17,6 +17,71 @@
 
 ---
 
+## Status at a glance
+
+| Item | Status |
+|---|---|
+| Alarm philosophy: priorities, routes, responses, acknowledgement | ✅ Written ([doc 01](docs/01-alarm-philosophy.md)) |
+| Alarm hygiene rules | ✅ Written ([doc 02](docs/02-alarm-hygiene.md)) |
+| Trend policy | ✅ Written ([doc 03](docs/03-trend-policy.md)); recorder exclusions for high-churn entities in use |
+| Alarm register | 🚧 Started: 10 alarms, 4 live ([data/alarm-register.csv](data/alarm-register.csv)) |
+| New alarms live since: RAMSES gateway (watchdog + 15 min down alert), Wi-Fi access point offline, weak Wi-Fi signal | ✅ Live (to add to the register) |
+| P1 critical routing, parent suppression on every board, monthly nuisance review, long-term trend store | ⏳ To do |
+
+## Why an alarm strategy
+
+The fastest way to make alarms useless is to have too many of them. Process and building operators learned (EEMUA 191, ISA-18.2) that an alarm must need an action, have an owner and arrive at the right priority, and that nuisance alarms must be removed, not tolerated. This strategy applies that to every system in the house, and the **trend policy** makes sure the data needed to diagnose an alarm is actually kept.
+
+## Priorities
+
+| Priority | Meaning | Examples | Route | Response |
+|---|---|---|---|---|
+| **P1** Life safety / property | Act now | Fire/CO interface fault, water on the floor, tundish discharge | Critical phone alert (bypasses silent mode) + dashboard | Immediately |
+| **P2** Plant fault | Act today | Boiler pressure < 1.0 bar, boiler fault, steady low water flow 10 min, **heating gateway silent** | Phone push + dashboard | Same day |
+| **P3** Degraded | Act this week | Board offline > 10 min, supervisor heartbeat missed, sensor stale, battery low, **access point offline** | Dashboard + daily digest | This week |
+| **P4** Advisory | Review | Pressure decay above baseline, boiler cycles above target, **weak Wi-Fi signal** | Weekly review | Monthly |
+
+## Alarm lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Normal
+    Normal --> Active: condition true for its delay
+    Active --> Acknowledged: operator acknowledges (P1/P2)
+    Active --> Active: unacknowledged P2 re-alerts after 2 h
+    Acknowledged --> Normal: clears past its deadband
+    Active --> Normal: clears (logged)
+    Active --> Shelved: manual shelve (max 24 h, logged)
+    Shelved --> Active: expiry
+```
+
+## Hygiene rules
+
+| Technique | Rule | Why |
+|---|---|---|
+| On-delay | Every analogue alarm has a duration (pressure < 1.0 bar **for 10 min**) | Ignore transients |
+| Deadband | Clear at a different value from the trip (trip < 1.0, clear > 1.1 bar) | Stop chattering |
+| Parent suppression | Board offline → suppress its sensor alarms, raise **one** alarm | Prevent floods |
+| Mode suppression | No "cylinder cold" alarm while hot water is scheduled off | Context |
+| Shelving | Manual, with an expiry (max 24 h), logged | Silence known issues without losing them |
+| Nuisance review | Monthly: the top 10 most frequent, each fixed, retuned or justified | Counts trend down |
+
+**Lessons already learned:**
+- Zigbee availability tracking raised false "offline" alarms; it was replaced by event-based detection ([Zigbee repo](https://github.com/the-control-cabinet/zigbee-network-migration-z2m)).
+- The heating gateway's MQTT "online" status never changed during real outages; the alarm now runs on **radio traffic**, and an automatic restart runs first so the down alert only fires if the restart failed ([gateway case](https://github.com/the-control-cabinet/evohome-heating-controls-ramses-integration/blob/main/docs/B6-gateway-reliability.md)).
+
+## Trend policy
+
+| Point class | Examples | Logging | Retention |
+|---|---|---|---|
+| Plant analogue | Flow/return temps, pressures, currents | On change with a deadband (0.2 °C, 0.02 bar, 0.05 A) + every 5 min | 10 days in HA; long-term store planned |
+| Plant digital | Demands, boiler states | On change | Same |
+| Zone | Room temp, setpoint, heat demand | On change | Same |
+| Energy and water | Meters, costs | Totals + statistics | Permanent (long-term statistics) |
+| High-churn | BLE RSSI/distance, device lists, per-packet timestamps | **Excluded** from the recorder | n/a |
+
+**Rule:** no point is logged without a purpose; long-term storage is for measurement and verification (before/after reports).
+
 ## Documents
 
 | Doc | Contents |
