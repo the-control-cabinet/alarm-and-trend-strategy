@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.2.0] - 2026-12-02 (batch 23)
+- **Alarm register rebuilt:** 37 alarms, 33 live (4 × P1, 13 × P2, 15 × P3, 5 × P4) from the plant alerts package, gateway, Wi-Fi and gas/CO alarms; trend policy evidence from the database-writer audit.
+
 ## [0.1.2] - 2026-12-01 (batch 22)
 - README: status moved from the title to the status badge; portfolio numbering replaced by the programme steps (A-F) and levels; portfolio badge links to the account page.
 

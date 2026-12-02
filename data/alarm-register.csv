@@ -1,11 +1,38 @@
 id,system,source_entity,condition,delay,priority,route,response,owner_repo,status
-A001,Leak,point leak sensors,wet,0 s,P1,critical,Isolate and investigate,layered-leak-detection,live
-A002,Heating plant,boiler pressure,< 1.0 bar,10 min,P2,push,Top up / investigate leak,heating-plant-monitoring-esphome,planned
-A003,Heating plant,tundish any wet,wet (2 consecutive),10 s,P1,critical,Check expansion vessel and inlet pressure,heating-plant-monitoring-esphome,planned
+A001,Leak,point leak sensors,wet,0 s,P1,push (critical routing to do),Isolate and investigate,layered-leak-detection,live
+A002,Heating plant,boiler system pressure,< 0.8 bar / > 2.5 bar / sensor pin < 0.2 V,10 min / 5 min / 5 min,P2,push,Top up or investigate; check the sensor if the pin is low,heating-plant-monitoring-esphome,live
+A003,Heating plant,tundish plates L/R,drip or discharge detected,debounced,P1,push (critical routing to do),Check the relief valves and inlet pressure,heating-plant-monitoring-esphome,live
 A004,Water,steady low flow,> 0 for 10 min,10 min,P2,push,Check for leaks,mains-water-metering-modbus-rtu,live
-A005,Fire/CO,interface offline,unavailable,5 min,P1,critical,Check the interface,aico-ei413-shelly-ha,live
+A005,Fire/CO,interface offline,unavailable,5 min,P1,push (critical routing to do),Check the interface,aico-ei413-shelly-ha,live
 A006,Supervisor,heartbeat,stale > 5 min,5 min,P3,digest,Check Node-RED,ha-node-red-supervisory-layer,planned
-A007,ESP fleet,board offline,unavailable,10 min,P3,digest,Check board/power,esphome-fleet-standards,planned
-A008,Head-end,RAMSES-II gateway,no messages 10 min,10 min,P2,push,Check the gateway,head-end-health-monitoring,planned
+A007,ESP fleet,board offline (control room live; rest of fleet planned),offline or unavailable,5 min,P3,push,Check board/power,esphome-fleet-standards,partly live
+A008,Head-end,RAMSES-II gateway,no messages 15 min; watchdog restart,15 min,P2,push,Check the gateway,head-end-health-monitoring,live
 A009,Head-end,backup,no success in 26 h,26 h,P3,digest,Check backups,head-end-health-monitoring,planned
 A010,Weather,Met Office warning / flood gauge,warning issued or gauge above threshold,0,P3,push,Prepare (frost/flood/wind actions),weather-alerts (planned),planned
+A011,Heating plant,boiler flow temperature,> 80 °C,2 min,P2,push,Check the boiler and pump,heating-plant-monitoring-esphome,live
+A012,Heating plant,boiler state v3,firing without a call,2 min,P2,push,Check wiring and the boiler call,heating-plant-monitoring-esphome,live
+A013,Heating plant,boiler call vs burner,called but not firing (lockout?),15 min,P2,push,Read the boiler display; reset if safe,heating-plant-monitoring-esphome,live
+A014,Heating plant,boiler call vs flow temperature,"called, flow cold",15 min,P2,push,Read the boiler display,heating-plant-monitoring-esphome,live
+A015,Heating plant,failed ignitions today,> 3,0,P2,push,Read the fault history; Gas Safe if repeated,heating-plant-monitoring-esphome,live
+A016,Heating plant,Evohome hub faults,any fault reported by a hub,0,P2,push,Check the device the hub names,heating-plant-monitoring-esphome,live
+A017,Heating plant,zone temperatures,a zone below 5.5 °C,10 min,P2,push,Check the zone and its actuator,heating-plant-monitoring-esphome,live
+A018,Hot water,hot water call vs burner,"hot water called, boiler not firing",15 min,P2,push,Check the boiler and valve,heating-plant-monitoring-esphome,live
+A019,Hot water,cylinder outlet temperature,> 70 °C,5 min,P2,push,Check the cylinder stat and cut-out,heating-plant-monitoring-esphome,live
+A020,Hot water,cylinder inlet pressures / mains pressure,"> 4.5 bar, < 2.0 bar, mains < 0.3 bar",2-3 min,P2,push,"Check the pressure reducing valve, vessel and supply",heating-plant-monitoring-esphome,live
+A021,Heating plant,board online,control-room ESP32 offline,5 min,P3,push,Check board and power,heating-plant-monitoring-esphome,live
+A022,Heating plant,ESP32 chip temperature,> 75 °C,10 min,P3,push,Check enclosure ventilation,heating-plant-monitoring-esphome,live
+A023,Heating plant,NTC probes,implausible reading (probe fault),5 min,P3,push,Check the probe and divider,heating-plant-monitoring-esphome,live
+A024,Hot water,hot water relay,reheat over 90 minutes,90 min,P3,push,"Check the valve, coil and boiler",heating-plant-monitoring-esphome,live
+A025,Hot water,weekly cylinder top,60 °C not reached in the week,weekly 21:45,P3,push,Run a pasteurising reheat,heating-plant-monitoring-esphome,live
+A026,Hot water,timer output vs relays,hot water timer blocking a call,5 min,P3,push,Check the timer (permanent ON),heating-plant-monitoring-esphome,live
+A027,Hot water,cylinder stat vs relay,stat not passing while called,10 min,P3,push,Check the stat and cut-out,heating-plant-monitoring-esphome,live
+A028,Heating plant,valve drive vs boiler call,"valve open, no boiler call",5 min,P3,push,Check the end switch wiring,heating-plant-monitoring-esphome,live
+A029,Heating plant,zone demand vs temperature,zone calling but not warming,2 h,P3,push,Check the TRV or actuator,heating-plant-monitoring-esphome,live
+A030,Heating plant,Evohome device batteries,battery low,1 h,P3,push,Replace batteries,heating-plant-monitoring-esphome,live
+A031,Network,Wi-Fi access point,node offline,persistence in the automation,P3,push,Check the node and backhaul,home-network-monitoring-aimesh-ha,live
+A032,Hot water,hot water relay,reheat cut short by the window closing,0,P4,push,Review the hot water window,heating-plant-monitoring-esphome,live
+A033,Heating plant,boiler starts last hour,> 6 (with a data-based verdict),0,P4,push,Review what is calling,heating-plant-monitoring-esphome,live
+A034,Heating plant,cold minimum pressure,falling day on day,daily 06:01,P4,push,Watch the leak trend,heating-plant-monitoring-esphome,live
+A035,Hot water,overnight inlet floor per side,drift from the trend,daily 05:02,P4,push,Check the vessel pre-charge,heating-plant-monitoring-esphome,live
+A036,Network,per-device Wi-Fi signal,weak signal,persistence in the automation,P4,push,Check placement or node,home-network-monitoring-aimesh-ha,live
+A037,Life safety,gas/CO alarm (control room),"gas or CO alarm, local and cloud paths; each path offline/online; self-test seen",0,P1,push on both paths (critical routing to do),Evacuate / ventilate; check the path that went offline,smart-home-security-baseline,live
