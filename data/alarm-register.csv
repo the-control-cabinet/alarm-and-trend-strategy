@@ -1,5 +1,5 @@
 id,system,source_entity,condition,delay,priority,route,response,owner_repo,status
-A001,Leak,point leak sensors,wet,0 s,P1,push (critical routing to do),Isolate and investigate,layered-leak-detection,live
+A001,Leak,"point leak sensors (utility room, control room, fridge freezer)",wet (not from unknown/unavailable),0 s,P1,"push: critical first alert, then up to 5 silent reminders at 5 min",Isolate and investigate,layered-leak-detection,live (from 3 Dec; listed live before but no automation existed)
 A002,Heating plant,boiler system pressure,< 0.8 bar / > 2.5 bar / sensor pin < 0.2 V,10 min / 5 min / 5 min,P2,push,Top up or investigate; check the sensor if the pin is low,heating-plant-monitoring-esphome,live
 A003,Heating plant,tundish plates L/R,drip or discharge detected,debounced,P1,push (critical routing to do),Check the relief valves and inlet pressure,heating-plant-monitoring-esphome,live
 A004,Water,steady low flow,> 0 for 10 min,10 min,P2,push,Check for leaks,mains-water-metering-modbus-rtu,live
@@ -36,3 +36,5 @@ A034,Heating plant,cold minimum pressure,falling day on day,daily 06:01,P4,push,
 A035,Hot water,overnight inlet floor per side,drift from the trend,daily 05:02,P4,push,Check the vessel pre-charge,heating-plant-monitoring-esphome,live
 A036,Network,per-device Wi-Fi signal,weak signal,persistence in the automation,P4,push,Check placement or node,home-network-monitoring-aimesh-ha,live
 A037,Life safety,gas/CO alarm (control room),"gas or CO alarm, local and cloud paths; each path offline/online; self-test seen",0,P1,push on both paths (critical routing to do),Evacuate / ventilate; check the path that went offline,smart-home-security-baseline,live
+A038,Leak,point leak sensors after a restart,wet now and not on the known-wet list,3 min after start,P1,push: critical,Investigate (went wet while HA was down),layered-leak-detection,live (3 Dec)
+A039,Leak,point leak sensor batteries,battery low,0 s,P3,push,Replace battery,layered-leak-detection,live (3 Dec)
