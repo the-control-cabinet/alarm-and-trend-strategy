@@ -23,8 +23,8 @@
 | Alarm philosophy: priorities, routes, responses, acknowledgement | ✅ Written ([doc 01](docs/01-alarm-philosophy.md)) |
 | Alarm hygiene rules | ✅ Written ([doc 02](docs/02-alarm-hygiene.md)) |
 | Trend policy | ✅ Written ([doc 03](docs/03-trend-policy.md)); recorder exclusions for high-churn entities in use; a database-writer audit (rows per day per entity) found the worst writers and fixed them at source, then a repack (6.7 → 5.6 GB) ([HA housekeeping](https://github.com/the-control-cabinet/ha-areas-dashboards-automations/blob/main/docs/08-housekeeping-audit-and-recorder.md)) |
-| Alarm register | ✅ **39 alarms, 35 live** (3 Dec 2026): 5 × P1, 13 × P2, 16 × P3, 5 × P4. All live alarms reach the phone as push notifications; the leak alarms (A001, A038) now use **critical** routing (sounds through silent), the other P1s still to do. A001 was listed live but had no automation until 3 Dec: registers need auditing against what actually listens ([data/alarm-register.csv](data/alarm-register.csv)) |
-| Gateway, Wi-Fi, plant (25 alerts) and gas/CO alarms | ✅ In the register |
+| Alarm register | ✅ **46 alarms, 42 live** (4 Dec 2026): 5 × P1, 17 × P2, 19 × P3, 5 × P4. New 4 Dec: five UFH manifold alarms (A040-A044) and two cold mains alarms (L8 and frost, A045-A046); A001 tightened after its exception turned out to hide sensors that stay unknown after a restart. All live alarms reach the phone as push notifications; the leak alarms (A001, A038) now use **critical** routing (sounds through silent), the other P1s still to do. A001 was listed live but had no automation until 3 Dec: registers need auditing against what actually listens ([data/alarm-register.csv](data/alarm-register.csv)) |
+| Gateway, Wi-Fi, plant (30 alerts), water and gas/CO alarms | ✅ In the register |
 | P1 critical routing, parent suppression on every board, monthly nuisance review, long-term trend store | ⏳ To do |
 
 ## Why an alarm strategy

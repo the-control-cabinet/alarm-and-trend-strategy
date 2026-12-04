@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.2.2] - 2026-12-04 (batch 28)
+- **New alarms:** A040-A044 UFH manifold (flow > 60 °C, pump not running on a call, pump running with a cold manifold, probe fault, understairs board offline) and A045-A046 cold mains (L8 ≥ 20 °C after 2 min of flow, frost < 3 °C). **A001** condition updated for leak_alerts v4. 46 alarms, 42 live.
+
 ## [0.2.1] - 2026-12-03 (batch 24)
 - **A001 corrected:** "point sensor wet" was listed live, but no automation referenced the sensors; live from 3 Dec with critical routing. New A038 (wet found at restart, not previously known) and A039 (leak sensor battery low). 39 alarms, 35 live.
 
