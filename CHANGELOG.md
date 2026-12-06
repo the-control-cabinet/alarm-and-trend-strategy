@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.3] - 2026-12-06 (batch 29)
+- **New alarm A047:** water meter travel-time ratio in long, fast draws outside 102.5-106 % (mains-water-metering-modbus-rtu `water_meter_health.yaml`). 47 alarms, 43 live.
+- **A001** debounced (20 s wet, a new event needs 30 min dry; v5) after a damp cord flickered ~40 critical alerts in 33 s: a nuisance alarm removed at source, not tolerated.
+- **A040/A041** responses: manifold overshoot is expected on single-zone calls until the manifold bypass is fitted; the pump follows the HCC80R's outputs.
+
 ## [0.2.2] - 2026-12-04 (batch 28)
 - **New alarms:** A040-A044 UFH manifold (flow > 60 °C, pump not running on a call, pump running with a cold manifold, probe fault, understairs board offline) and A045-A046 cold mains (L8 ≥ 20 °C after 2 min of flow, frost < 3 °C). **A001** condition updated for leak_alerts v4. 46 alarms, 42 live.
 
