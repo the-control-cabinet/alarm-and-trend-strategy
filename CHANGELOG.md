@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.3.0] - 2026-12-09 (batch 34)
+- **New alarms A048** (cylinder zone valve letting by, FDD F21, P3, once per cylinder per day) **and A049** (single-zone manifold overshoot, F22, P4 trend only), live from the heating repo package `plant_fdd_f21_f22.yaml`. Register 49 alarms, 45 live. README where it stands.
+
 ## [0.2.3] - 2026-12-06 (batch 29)
 - **New alarm A047:** water meter travel-time ratio in long, fast draws outside 102.5-106 % (mains-water-metering-modbus-rtu `water_meter_health.yaml`). 47 alarms, 43 live.
 - **A001** debounced (20 s wet, a new event needs 30 min dry; v5) after a damp cord flickered ~40 critical alerts in 33 s: a nuisance alarm removed at source, not tolerated.
