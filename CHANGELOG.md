@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.3.1] - 2026-12-10 (batch 35)
+- A050 leak-sensor silence alarm (P3, live); A048 response updated after the head-off test; 50 alarms, 46 live.
+
 ## [0.3.0] - 2026-12-09 (batch 34)
 - **New alarms A048** (cylinder zone valve letting by, FDD F21, P3, once per cylinder per day) **and A049** (single-zone manifold overshoot, F22, P4 trend only), live from the heating repo package `plant_fdd_f21_f22.yaml`. Register 49 alarms, 45 live. README where it stands.
 
