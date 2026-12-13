@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.4.0] - 2026-12-13 (batch 38)
+- A051 phantom underfloor call (FDD F23, P4, live 11 Dec); A052 weekly cylinder pasteurisation (P3, live from 20 Dec); A029 'zone calling but not warming' suppressed for 6 h after a controller returns to Auto. 52 alarms, 47 live.
+
 ## [0.3.1] - 2026-12-10 (batch 35)
 - A050 leak-sensor silence alarm (P3, live); A048 response updated after the head-off test; 50 alarms, 46 live.
 
